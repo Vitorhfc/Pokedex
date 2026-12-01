@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex FireRed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- #region Cabeçalho -->
+  <header class="shell">
+    <div class="shell__top">
+      <div class="shell__lens" aria-hidden="true"></div>
+      <div class="shell__lights" aria-hidden="true">
+        <span class="shell__light shell__light--red"></span>
+        <span class="shell__light shell__light--yellow"></span>
+        <span class="shell__light shell__light--green"></span>
+      </div>
+      <h1 class="shell__title">Pokédex</h1>
+    </div>
+
+    <div class="progress">
+      <p class="progress__text" id="progress-text"></p>
+      <div class="progress__track">
+        <div class="progress__bar" id="progress-bar"></div>
+      </div>
+    </div>
+  </header>
+  <!-- #endregion -->
+
+  <main class="content">
+
+    <!-- #region Filtros -->
+    <section class="toolbar" aria-label="Filtros">
+      <label class="search">
+        <span class="visually-hidden">Buscar Pokémon</span>
+        <input class="search__input" id="search" type="search" placeholder="Buscar por nome ou número" autocomplete="off">
+      </label>
+
+      <div class="segmented" id="status-filter" role="group" aria-label="Status de captura">
+        <button class="segmented__button" type="button" data-status="all" aria-pressed="true">Todos</button>
+        <button class="segmented__button" type="button" data-status="captured" aria-pressed="false">Capturados</button>
+        <button class="segmented__button" type="button" data-status="missing" aria-pressed="false">Faltam</button>
+      </div>
+
+      <div class="chips" id="type-filter" role="group" aria-label="Tipo"></div>
+    </section>
+    <!-- #endregion -->
+
+    <!-- #region Lista -->
+    <div class="feedback" id="feedback" role="status" hidden></div>
+    <ul class="grid" id="grid"></ul>
+    <!-- #endregion -->
+
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

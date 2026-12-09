@@ -1,0 +1,19 @@
+/* components/type-tag */
+
+.tp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .68rem;
+  padding: 1px 7px 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb,var(--c) 20%,var(--surface));
+  border: 1px solid color-mix(in srgb,var(--c) 45%,var(--surface));
+}
+.tp::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}

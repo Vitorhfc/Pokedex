@@ -1,0 +1,25 @@
+/* components/badge */
+
+.bd {
+  font-size: .66rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: .03em;
+}
+.bd.troca {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.bd.lg {
+  background: var(--info-bg);
+  color: var(--info);
+}
+.bd.fr {
+  background: color-mix(in srgb,var(--accent) 16%,var(--surface));
+  color: var(--accent);
+}
+.bd.ev {
+  background: var(--surface2);
+  color: var(--muted);
+}

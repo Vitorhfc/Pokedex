@@ -1,0 +1,15 @@
+/* components/toast */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(16px + env(safe-area-inset-bottom,0px));
+  background: var(--screen);
+  color: var(--screen-fg);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: .88rem;
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+}

@@ -1,0 +1,7 @@
+/* components/empty */
+
+.empty {
+  padding: 40px 12px;
+  text-align: center;
+  color: var(--muted);
+}

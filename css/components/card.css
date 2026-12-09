@@ -1,0 +1,75 @@
+/* components/card */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+.card .tog {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 11px 12px 12px;
+  border-radius: 10px;
+  min-height: 118px;
+  align-content: start;
+}
+.card .no {
+  font: .62rem var(--f-px);
+  color: var(--muted);
+}
+.card .nm {
+  font: 700 1.02rem/1.15 var(--f-head);
+  overflow-wrap: anywhere;
+}
+.card .how {
+  font-size: .78rem;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card .tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.info {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  font: 700 .8rem var(--f-head);
+  color: var(--muted);
+  padding: 0;
+}
+.card.on {
+  background: var(--good-bg);
+  border-color: color-mix(in srgb,var(--good) 55%,var(--line));
+}
+.card.on .no::after {
+  content: " ✓ registrado";
+  color: var(--good);
+  font-family: var(--f-body);
+  font-size: .7rem;
+  font-weight: 600;
+}
+.card.on .info {
+  background: var(--surface);
+}
+@media (max-width: 520px) {
+  .card .tog { min-height: 112px; }
+}

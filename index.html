@@ -2,68 +2,209 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pokédex FireRed</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dex Checklist FireRed</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&family=Space+Grotesk:wght@500;700&display=swap">
+
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/theme-dark.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/layout/safe-area.css">
+  <link rel="stylesheet" href="css/layout/container.css">
+  <link rel="stylesheet" href="css/layout/topbar.css">
+  <link rel="stylesheet" href="css/components/progress.css">
+  <link rel="stylesheet" href="css/components/toolbar.css">
+  <link rel="stylesheet" href="css/components/search.css">
+  <link rel="stylesheet" href="css/components/segmented.css">
+  <link rel="stylesheet" href="css/components/chips.css">
+  <link rel="stylesheet" href="css/components/stats.css">
+  <link rel="stylesheet" href="css/components/tips.css">
+  <link rel="stylesheet" href="css/components/status.css">
+  <link rel="stylesheet" href="css/components/feedback.css">
+  <link rel="stylesheet" href="css/components/group.css">
+  <link rel="stylesheet" href="css/components/grid.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/sprite.css">
+  <link rel="stylesheet" href="css/components/type-tag.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/empty.css">
+  <link rel="stylesheet" href="css/components/dialog.css">
+  <link rel="stylesheet" href="css/components/detail-list.css">
+  <link rel="stylesheet" href="css/components/evolution.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/settings.css">
 </head>
 <body>
 
-  <!-- #region Cabeçalho -->
-  <header class="shell">
-    <div class="shell__top">
-      <div class="shell__lens" aria-hidden="true"></div>
-      <div class="shell__lights" aria-hidden="true">
-        <span class="shell__light shell__light--red"></span>
-        <span class="shell__light shell__light--yellow"></span>
-        <span class="shell__light shell__light--green"></span>
+  <header class="top">
+    <div class="wrap">
+      <div class="row1">
+        <h1>Dex Checklist <small>Pokémon FireRed · Kanto 151</small></h1>
+        <div class="count" aria-live="polite"><b id="cnt">0</b> <span>/ 151</span></div>
+        <button class="gear" type="button" data-open-settings aria-label="Configurações">⚙</button>
       </div>
-      <h1 class="shell__title">Pokédex</h1>
-    </div>
-
-    <div class="progress">
-      <p class="progress__text" id="progress-text"></p>
-      <div class="progress__track">
-        <div class="progress__bar" id="progress-bar"></div>
+      <div class="bar" role="progressbar" aria-label="Progresso da Pokédex" aria-valuemin="0" aria-valuemax="151" id="pbar"><i id="pfill"></i></div>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="Buscar nome ou número" autocomplete="off" aria-label="Buscar Pokémon">
+        <div class="seg" id="st" role="group" aria-label="Status">
+          <button data-v="all" aria-pressed="true">Todos</button>
+          <button data-v="missing" aria-pressed="false">Faltam</button>
+          <button data-v="captured" aria-pressed="false">Registrados</button>
+        </div>
       </div>
+      <div class="chips" id="chips" role="group" aria-label="Como obter"></div>
     </div>
   </header>
-  <!-- #endregion -->
 
-  <main class="content">
+  <main class="wrap">
+    <div class="panels" id="panels"></div>
 
-    <!-- #region Filtros -->
-    <section class="toolbar" aria-label="Filtros">
-      <label class="search">
-        <span class="visually-hidden">Buscar Pokémon</span>
-        <input class="search__input" id="search" type="search" placeholder="Buscar por nome ou número" autocomplete="off">
-      </label>
+    <details class="tips">
+      <summary>Antes de começar</summary>
+      <ul>
+        <li><b>Termine a história primeiro.</b> Mewtwo e boa parte das Sevii Islands só abrem depois da Liga Pokémon.</li>
+        <li><b>Hitmonlee ou Hitmonchan:</b> o Dojo de Saffron dá só um. O mesmo vale para Fóssil Hélice ou Domo em Mt. Moon.</li>
+        <li><b>Safari Zone</b> concentra Chansey, Kangaskhan, Tauros, Scyther, Rhyhorn, Dratini e mais. Guarde Pokébolas.</li>
+        <li><b>Troca é obrigatória</b> para Alakazam, Machamp, Golem e Gengar, e para os 13 exclusivos de LeafGreen (e suas evoluções).</li>
+        <li><b>Mew</b> não é capturável pelo jogo normal; fica na lista só para você acompanhar a Pokédex completa.</li>
+        <li><b>Toque no cartão</b> para registrar. Toque no <b>i</b> para ver onde achar, a cadeia de evolução e marcar a família toda.</li>
+      </ul>
+    </details>
 
-      <div class="segmented" id="status-filter" role="group" aria-label="Status de captura">
-        <button class="segmented__button" type="button" data-status="all" aria-pressed="true">Todos</button>
-        <button class="segmented__button" type="button" data-status="captured" aria-pressed="false">Capturados</button>
-        <button class="segmented__button" type="button" data-status="missing" aria-pressed="false">Faltam</button>
-      </div>
-
-      <div class="chips" id="type-filter" role="group" aria-label="Tipo"></div>
-    </section>
-    <!-- #endregion -->
-
-    <!-- #region Lista -->
+    <div class="status">
+      <span id="save" role="status">Carregando…</span>
+      <span>
+        <button class="link" id="mode" type="button">Agrupar por método de obtenção</button>
+      </span>
+    </div>
     <div class="feedback" id="feedback" role="status" hidden></div>
-    <ul class="grid" id="grid"></ul>
-    <!-- #endregion -->
+    <div id="list"></div>
 
+    <div class="foot">
+      <div class="acts">
+        <button class="btn" id="copyMiss" type="button">Copiar lista do que falta</button>
+        <button class="btn" id="reset" type="button">Zerar checklist</button>
+        <span id="resetMsg"></span>
+      </div>
+      <p>O checklist considera os 151 Pokémon, inclusive os exclusivos de LeafGreen e Mew, para você não confundir o registro na Pokédex com a disponibilidade de captura no FireRed. Locais são os principais pontos de obtenção; algumas espécies também aparecem nas Sevii Islands.</p>
+      <p>Correção do guia anterior: Shellder é capturável no FireRed (Super Rod em Cinnabar Island e One Island). Vulpix, Bellsprout, Slowpoke, Staryu, Magmar, Pinsir e Sandshrew são de LeafGreen.</p>
+    </div>
   </main>
 
-  <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+  <dialog id="dlg" aria-label="Detalhes do Pokémon"><div class="dg" id="dgBody"></div></dialog>
+  <dialog id="cfg" aria-label="Configurar planilha">
+    <div class="dg">
+      <header>
+        <div><h3>Planilha do Google Sheets</h3></div>
+        <button class="x" id="cfgClose" type="button" aria-label="Fechar">×</button>
+      </header>
+      <p class="cfg-hint">Cole a URL do Web App (Google Apps Script) da sua planilha. Ela fica salva só neste navegador e não é enviada a ninguém além do próprio Google.</p>
+      <form id="cfgForm" class="dg" style="padding:0">
+        <label class="field">URL do Web App
+          <input id="cfgUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="cfg-msg" id="cfgMsg" role="status"></p>
+        <div class="acts">
+          <button class="btn pri" type="submit">Salvar e recarregar</button>
+          <button class="btn" id="cfgTest" type="button">Testar conexão</button>
+          <button class="btn" id="cfgClear" type="button">Remover</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="settings" aria-label="Configurações">
+    <form class="dg" id="settingsForm">
+      <header>
+        <div><h3>Configurações</h3></div>
+        <button class="x" type="button" data-close-settings aria-label="Fechar">×</button>
+      </header>
+
+      <fieldset class="opt">
+        <legend>Onde salvar o progresso</legend>
+        <label>
+          <input type="radio" name="mode" value="local">
+          <span><b>Neste navegador</b><small>Usa o localStorage. Funciona sem internet, mas o progresso fica só neste aparelho.</small></span>
+        </label>
+        <label>
+          <input type="radio" name="mode" value="sheet">
+          <span><b>Google Sheets</b><small>Sincroniza pela planilha (Google Apps Script) e traz os sprites da coluna URL_IMAGEM.</small></span>
+        </label>
+      </fieldset>
+
+      <label class="field" id="urlField" hidden>
+        <span>URL do Web App</span>
+        <input type="url" id="apiUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" spellcheck="false">
+        <small>Fica salva só neste navegador, nunca no código do projeto.</small>
+      </label>
+
+      <p class="form-error" id="settingsError" role="alert" hidden></p>
+
+      <div class="acts">
+        <button class="btn pri" type="submit">Salvar</button>
+        <button class="btn" type="button" data-close-settings>Cancelar</button>
+      </div>
+
+      <div class="backup">
+        <h4>Backup do progresso deste navegador</h4>
+        <small>O localStorage é por navegador e aparelho. Exporte um arquivo para guardar ou levar o progresso para outro lugar.</small>
+        <div class="acts">
+          <button class="btn" type="button" id="exportBackup">Exportar</button>
+          <button class="btn" type="button" id="importBackup">Importar</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" hidden></div>
 
   <script src="js/config.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/store.js"></script>
-  <script src="js/render.js"></script>
+  <script src="js/storage/settings.js"></script>
+  <script src="js/storage/local-progress.js"></script>
+  <script src="js/storage/backup.js"></script>
+  <script src="js/storage/repository.js"></script>
+  <script src="js/utils/text.js"></script>
+  <script src="js/utils/clipboard.js"></script>
+  <script src="js/data/catalog.js"></script>
+  <script src="js/data/type-labels.js"></script>
+  <script src="js/data/group-labels.js"></script>
+  <script src="js/data/ranges.js"></script>
+  <script src="js/data/pokemon-001-050.js"></script>
+  <script src="js/data/pokemon-051-100.js"></script>
+  <script src="js/data/pokemon-101-151.js"></script>
+  <script src="js/domain/evolution.js"></script>
+  <script src="js/domain/pokemon-model.js"></script>
+  <script src="js/domain/sections.js"></script>
+  <script src="js/domain/stats.js"></script>
+  <script src="js/domain/sprites.js"></script>
+  <script src="js/api/http.js"></script>
+  <script src="js/api/sheet-mapper.js"></script>
+  <script src="js/api/pokedex-api.js"></script>
+  <script src="js/state/store.js"></script>
+  <script src="js/state/filters.js"></script>
+  <script src="js/ui/elements.js"></script>
+  <script src="js/ui/toast.js"></script>
+  <script src="js/ui/save-status.js"></script>
+  <script src="js/ui/feedback.js"></script>
+  <script src="js/state/capture.js"></script>
+  <script src="js/render/tags.js"></script>
+  <script src="js/render/card.js"></script>
+  <script src="js/render/section.js"></script>
+  <script src="js/render/stats-panels.js"></script>
+  <script src="js/render/chips.js"></script>
+  <script src="js/render/detail.js"></script>
+  <script src="js/render/messages.js"></script>
+  <script src="js/ui/header-view.js"></script>
+  <script src="js/ui/filter-view.js"></script>
+  <script src="js/ui/stats-view.js"></script>
+  <script src="js/ui/list-view.js"></script>
+  <script src="js/ui/detail-dialog.js"></script>
+  <script src="js/ui/footer-actions.js"></script>
+  <script src="js/ui/settings-dialog.js"></script>
+  <script src="js/ui/events.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

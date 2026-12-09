@@ -1,0 +1,7 @@
+/* components/toolbar */
+
+.tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,10 @@
+/* layout/safe-area */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top,0px);
+  background: var(--screen);
+  z-index: 30;
+}

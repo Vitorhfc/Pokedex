@@ -1,0 +1,25 @@
+/* components/progress */
+
+.bar {
+  height: 10px;
+  background: color-mix(in srgb,var(--screen-fg) 16%,transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width .3s;
+}
+.bar.slim {
+  height: 6px;
+  background: var(--surface2);
+}
+.bar.slim i {
+  background: var(--good);
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar i { transition: none; }
+}

@@ -1,0 +1,16 @@
+/* components/search */
+
+.search {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: color-mix(in srgb,var(--screen-fg) 10%,transparent);
+  border: 1px solid color-mix(in srgb,var(--screen-fg) 22%,transparent);
+  color: var(--screen-fg);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 16px;
+}
+.search::placeholder {
+  color: color-mix(in srgb,var(--screen-fg) 55%,transparent);
+}

@@ -1,0 +1,49 @@
+/* layout/topbar */
+
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top,0px);
+  z-index: 20;
+  background: var(--screen);
+  color: var(--screen-fg);
+  border-bottom: 3px solid var(--accent);
+}
+.top .wrap {
+  padding-block: 12px 10px;
+  display: grid;
+  gap: 10px;
+}
+.row1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+h1 {
+  font: 700 1.25rem/1.1 var(--f-head);
+  margin: 0;
+  letter-spacing: .01em;
+  text-wrap: balance;
+}
+h1 small {
+  display: block;
+  font: 400 .72rem var(--f-body);
+  opacity: .7;
+  margin-top: 3px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.count {
+  margin-left: auto;
+  font-family: var(--f-px);
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+.count span {
+  opacity: .55;
+  font-size: .7rem;
+}
+@media (max-width: 520px) {
+  .top { position: static; }
+  .count { margin-left: 0; }
+}

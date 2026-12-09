@@ -1,0 +1,25 @@
+/* components/buttons */
+
+.acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btn {
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+  min-height: 44px;
+}
+.btn.pri {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+.btn.on {
+  background: var(--good);
+  color: #fff;
+  border-color: var(--good);
+}

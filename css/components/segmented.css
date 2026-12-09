@@ -1,0 +1,21 @@
+/* components/segmented */
+
+.seg {
+  display: flex;
+  border: 1px solid color-mix(in srgb,var(--screen-fg) 22%,transparent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seg button {
+  background: transparent;
+  border: 0;
+  color: var(--screen-fg);
+  padding: 9px 12px;
+  font-size: .85rem;
+  min-height: 40px;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}

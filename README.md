@@ -1,105 +1,55 @@
-# Pokédex FireRed
+# Dex Checklist FireRed
 
-Pokédex web para acompanhar a captura dos Pokémon de **Pokémon FireRed**, usando uma planilha do Google Sheets como banco de dados e o Google Apps Script como API.
+Checklist da Pokédex de Kanto (151) para Pokémon FireRed. O progresso e os sprites vêm de uma planilha do Google Sheets, acessada por um Web App do Google Apps Script.
 
-**Acesse:** [pokedexfirered.netlify.app](https://pokedexfirered.netlify.app/)
+## Como executar
 
-## Funcionalidades
+Abra o `index.html` no navegador ou rode `npx serve .` nesta pasta. Também funciona no GitHub Pages.
 
-- Lista dos Pokémon com sprite, número, nome e tipos
-- Busca por nome ou número
-- Filtro por tipo e por status (Todos, Capturados, Faltam)
-- Barra de progresso com o total de capturados
-- Detalhe do Pokémon com cadeia evolutiva navegável
-- Marcação de captura com salvamento direto na planilha
-- Layout responsivo
+## Onde o progresso é salvo
 
-## Tecnologias
+Clique em ⚙ no cabeçalho para escolher:
 
-- HTML, CSS e JavaScript puro
-- Google Sheets
-- Google Apps Script
-- Netlify
+| Modo | Como funciona |
+| --- | --- |
+| **Neste navegador** (padrão) | Usa o `localStorage` (chave `dex-firered-v1`, formato `{ "caught": [1, 4, 7], "t": 0 }`). Funciona sem internet e sem configurar nada. Os sprites vêm do repositório PokeAPI/sprites. |
+| **Google Sheets** | Lê e grava pela planilha via Google Apps Script e usa os sprites da coluna `URL_IMAGEM`. |
+
+- A URL do Web App é informada na tela de configurações e fica só no `localStorage` de quem usa. **Nenhuma URL ou segredo vai para o repositório.**
+- O `localStorage` é por navegador e aparelho. Em ⚙ há **Exportar** e **Importar** para fazer backup do progresso.
+- Se o navegador bloquear o armazenamento (modo privado, disco cheio), o app avisa e desfaz a marcação.
+- Limpar os dados do site apaga o progresso do modo navegador. Faça backup antes.
 
 ## Estrutura
 
 ```
-pokedex/
-├── apps-script/
-│   └── Code.gs
-├── css/
-│   └── styles.css
-├── js/
-│   ├── config.js
-│   ├── api.js
-│   ├── store.js
-│   ├── render.js
-│   └── app.js
-└── index.html
+index.html
+css/
+  base/        tokens, tema escuro, reset
+  layout/      área segura, container, cabeçalho
+  components/  um arquivo por componente (card, chips, dialog, ...)
+js/
+  config.js    configurações fixas (URL padrão opcional)
+  utils/       texto e área de transferência
+  data/        catálogo dos 151 Pokémon (por faixa), rótulos e faixas de número
+  domain/      cadeia evolutiva, modelo, seções e estatísticas
+  api/         http, mapeamento da planilha e operações da API
+  state/       store, filtros, URL da planilha e fila de captura
+  render/      funções que geram HTML (card, seção, detalhe, ...)
+  ui/          elementos do DOM, views, eventos e ações do rodapé
+  app.js       inicialização e carregamento
 ```
-
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `Code.gs` | API do Apps Script: lê e atualiza a planilha |
-| `config.js` | URL do Web App |
-| `api.js` | Requisições e normalização dos dados |
-| `store.js` | Estado, filtros e cadeia evolutiva |
-| `render.js` | Geração do HTML dos componentes |
-| `app.js` | Eventos e orquestração |
 
 ## Planilha
 
-A aba deve se chamar `PokemonFireRed`, com o cabeçalho na linha 2 e os dados a partir da linha 3.
+No modo Google Sheets:
 
-| A | B | C | D | E | F | G | H |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| NUMERO | NOME | TIPO_1 | TIPO_2 | CADEIA EVOLUTIVA | URL_IMAGEM | IMAGEM | CAPTURADO |
+- `GET` retorna os Pokémon; daqui são usados `numero` (ex.: `#001`), `imagem` e `capturado`.
+- `POST` com `{ "numero": "#001", "capturado": true }` grava a captura.
+- Local, método de obtenção, tipos e evoluções ficam em `js/data/`, não na planilha.
 
-- `CADEIA EVOLUTIVA`: número da próxima evolução (ex.: `#002`). Para várias evoluções, separe por vírgula.
-- `IMAGEM`: fórmula `=IMAGE(F3)`, usada apenas na planilha.
-- `CAPTURADO`: caixa de seleção (`TRUE` ou `FALSE`).
+O `Code.gs` do Apps Script não faz parte desta pasta; use o do projeto original.
 
-## Como executar
+## Adicionar ou corrigir um Pokémon
 
-### 1. Configurar o Apps Script
-
-1. Abra a planilha e vá em **Extensões > Apps Script**.
-2. Cole o conteúdo de `apps-script/Code.gs`.
-3. Clique em **Implantar > Nova implantação > App da Web**.
-4. Defina **Executar como:** você e **Quem pode acessar:** qualquer pessoa.
-5. Copie a URL gerada.
-
-> Ao alterar o `Code.gs`, publique uma nova versão da implantação para que a URL use o código atualizado.
-
-### 2. Configurar o front-end
-
-Em `js/config.js`, informe a URL do Web App:
-
-```js
-const CONFIG = Object.freeze({
-  API_URL: 'https://script.google.com/macros/s/SEU_ID/exec',
-});
-```
-
-### 3. Abrir o projeto
-
-Abra o `index.html` no navegador ou sirva a pasta com qualquer servidor estático:
-
-```bash
-npx serve .
-```
-
-## API
-
-| Método | Descrição | Corpo |
-| --- | --- | --- |
-| `GET` | Retorna todos os Pokémon | - |
-| `POST` | Atualiza o status de captura | `{ "numero": "#001", "capturado": true }` |
-
-## Deploy
-
-O front-end é estático e está publicado no Netlify. Basta apontar o site para a pasta do projeto, sem comando de build.
-
-## Créditos
-
-Sprites de [Pokémon Database](https://pokemondb.net/). Pokémon é marca registrada da Nintendo, Game Freak e Creatures Inc. Este é um projeto de fã, sem fins comerciais.
+Edite a linha correspondente em `js/data/pokemon-*.js`.

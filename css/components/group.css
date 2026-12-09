@@ -1,0 +1,33 @@
+/* components/group */
+
+section.grp {
+  margin-block: 22px 0;
+}
+.grp-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.grp-h h2 {
+  font: 700 1.05rem var(--f-head);
+  margin: 0;
+}
+.grp-h .n {
+  font: .8rem var(--f-px);
+  color: var(--muted);
+}
+.grp-h .bar {
+  flex: 1 1 90px;
+  max-width: 220px;
+}
+.grp-h .link {
+  margin-left: auto;
+}
+.grp-d {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font-size: .85rem;
+  max-width: 70ch;
+}

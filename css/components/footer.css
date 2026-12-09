@@ -1,0 +1,14 @@
+/* components/footer */
+
+.foot {
+  margin-block: 36px 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+  display: grid;
+  gap: 10px;
+}
+.foot .acts {
+  align-items: center;
+}

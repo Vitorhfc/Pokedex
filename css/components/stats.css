@@ -1,0 +1,35 @@
+/* components/stats */
+
+.panels {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  margin-block: 18px 6px;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+.stat .k {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.stat .v {
+  font: 700 1.5rem var(--f-head);
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+.stat .v small {
+  font: 400 .85rem var(--f-body);
+  color: var(--muted);
+}
+.stat p {
+  margin: 4px 0 0;
+  font-size: .8rem;
+  color: var(--muted);
+}

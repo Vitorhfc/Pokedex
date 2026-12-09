@@ -1,0 +1,24 @@
+/* components/tips */
+
+.tips {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-block: 12px;
+}
+.tips summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  font: 600 .95rem var(--f-head);
+}
+.tips ul {
+  margin: 0;
+  padding: 0 16px 14px 32px;
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.tips li b {
+  color: var(--fg);
+}

@@ -29,7 +29,7 @@ const Store = (() => {
     rows.forEach((row) => {
       const pokemon = index.get(row.numero);
       if (!pokemon) return;
-      pokemon.imagem = row.imagem || Sprites.fallback(pokemon.numero);
+      pokemon.imagem = row.imagem || Sprites.fallback(pokemon.numero, pokemon.nome);
       pokemon.capturado = row.capturado;
       pokemon.capturadoSalvo = row.capturado;
       matched += 1;

@@ -7,7 +7,7 @@ const PokemonModel = (() => {
       codigo: `#${Text.pad(entry.numero)}`,
       exclusivoFireRed: Boolean(entry.exclusivoFireRed),
       proximas: [],
-      imagem: '',
+      imagem: Sprites.fallback(entry.numero, entry.nome),
       capturado: false,
       capturadoSalvo: false,
     };

@@ -53,3 +53,8 @@ O `Code.gs` do Apps Script não faz parte desta pasta; use o do projeto original
 ## Adicionar ou corrigir um Pokémon
 
 Edite a linha correspondente em `js/data/pokemon-*.js`.
+
+
+## Imagens dos Pokémon
+
+Os sprites locais estão em `assets/pokemon/` e são carregados automaticamente nos cartões e detalhes. O projeto não precisa consultar a PokeAPI para exibir as imagens. Se o modo Google Sheets fornecer uma URL na coluna de imagem, ela continua tendo prioridade; caso contrário, o sprite local é usado.
